@@ -1,0 +1,296 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#06121f;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* SECTION */
+
+.section{
+    width:100%;
+    height:100vh;
+    padding:50px;
+}
+
+/* NAVIGATION */
+
+.nav-dots{
+    position:fixed;
+    right:30px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    z-index:1000;
+}
+
+.nav-dots a{
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    background:#3ba0ff;
+    transition:0.3s;
+}
+
+.nav-dots a:hover{
+    transform:scale(1.3);
+}
+
+/* HOME */
+
+/* HOME */
+
+.home-section{
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:linear-gradient(
+        to bottom right,
+        #06121f,
+        #0b2340
+    );
+}
+
+/* HEADLINE */
+
+.main-headline{
+    position:absolute;
+    top:40px;
+    left:50%;
+    transform:translateX(-50%);
+
+    font-size:70px;
+    font-weight:bold;
+    letter-spacing:8px;
+
+    color:#6ec1ff;
+
+    text-shadow:
+        0 0 20px rgba(110,193,255,0.6),
+        0 0 40px rgba(110,193,255,0.4);
+
+    z-index:10;
+}
+
+.left-content,
+.right-content{
+    width:48%;
+}
+
+.photo-box{
+    width:350px;
+    height:450px;
+    border:3px solid #3ba0ff;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    background:#10253d;
+    box-shadow:0 0 30px rgba(59,160,255,0.4);
+}
+.photo-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.title{
+    margin-bottom:30px;
+    color:#6ec1ff;
+    font-size:40px;
+}
+
+#canvas-container{
+    width:95%;
+    height:450px;
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    background:#10253d;
+    box-shadow:0 0 30px rgba(59,160,255,0.3);
+}
+.dummy-3d{
+    width:250px;
+    height:250px;
+    border-radius:20px;
+    background:#3ba0ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    transform:rotate(15deg);
+}
+
+/* BIODATA */
+
+.biodata-section{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#081b2e;
+}
+
+.biodata-card{
+    width:700px;
+    padding:50px;
+    border-radius:20px;
+    background:#10253d;
+    box-shadow:0 0 30px rgba(59,160,255,0.3);
+}
+
+.biodata-card h1{
+    text-align:center;
+    margin-bottom:40px;
+    color:#6ec1ff;
+}
+
+.bio-item{
+    margin:25px 0;
+    font-size:24px;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    padding-bottom:10px;
+}
+.social-icons{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+}
+
+.social-icons a img{
+    width:60px;
+    height:60px;
+
+    transition:0.3s;
+}
+
+.social-icons a img:hover{
+    transform:scale(1.2);
+
+    filter:drop-shadow(0 0 10px #6ec1ff);
+}
+
+/* PORTFOLIO */
+
+.portfolio-section{
+    background:#06121f;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.porto-title{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:40px;
+    color:#6ec1ff;
+}
+
+.portfolio-wrapper{
+    overflow:hidden;
+    width:100%;
+}
+
+.portfolio-track{
+    display:flex;
+    gap:30px;
+    width:max-content;
+    animation:scrollLeft 35s linear infinite;
+}
+
+.portfolio-item{
+    min-width:350px;
+    height:220px;
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+    flex-shrink:0;
+    pointer-events:auto;
+}
+
+.portfolio-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.portfolio-item:hover img{
+    transform:scale(1.1);
+}
+
+.overlay{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    background:rgba(0,0,0,0.6);
+    padding:15px;
+    text-align:center;
+}
+
+@keyframes scrollLeft{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(calc(-50% - 15px));
+    }
+
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+    display:none;
+    position:fixed;
+    z-index:999999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.95);
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+.lightbox-content{
+    max-width:95%;
+    max-height:95vh;
+
+    object-fit:contain;
+
+    border-radius:20px;
+}
+
+.close{
+    position:absolute;
+    top:30px;
+    right:50px;
+
+    color:white;
+    font-size:50px;
+    cursor:pointer;
+}
